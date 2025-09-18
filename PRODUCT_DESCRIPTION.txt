@@ -1,0 +1,42 @@
+Product Name: Reflectly
+Tagline: See Your Meetings Like Never Before.
+
+## Core Problem We're Solving
+
+In today's remote-first world, video meetings are essential, but they lack a crucial element: objective, real-time feedback. Professionals like sales representatives, coaches, managers, and public speakers have no easy way to gauge audience engagement or assess their own communication effectiveness beyond subjective feelings. This makes it difficult to improve, adapt, and connect with their audience.
+
+## Our Solution: The C-Cognition Engine
+
+Reflectly is a web-based meeting analysis platform that addresses this problem head-on. Our submission for EncodeHack focuses on the core technical pillar of this platform: the **C-Cognition Engine**, a system that provides real-time, AI-powered insights through advanced facial expression analysis.
+
+While you talk, our engine watches you, providing a live stream of data that tells you what emotions you are conveying.
+
+## Key Feature Demoed
+
+The live demo showcases the C-Cognition Engine integrated into a video call:
+
+- **Real-time Facial Expression Analysis**: Using Google's MediaPipe library, our system processes the live video stream from your webcam.
+- **Detailed Emotional Breakdown**: It identifies and scores a range of key expressions, including 'Happy', 'Surprised', 'Focused', 'Angry', and 'Thinking'.
+- **Derived "Confused" Expression**: As a demonstration of more advanced analysis, our engine can derive a "Confused" state by analyzing the combination of other primary expressions (specifically 'Angry' and 'Thinking').
+- **Live Dashboard**: The "Expression Analysis" panel provides a continuous, real-time feed of your dominant expression and a bar chart showing the scores for all detected emotions.
+
+## How to See It Working (If You Run The Code)
+
+1.  Follow the setup instructions in `README.md` to run the project locally over HTTPS.
+2.  Navigate to the `/dashboard` page after logging in and click on the "Join Live Meeting" button.
+3.  Allow the browser to access your camera and microphone.
+4.  You will join a live video call. As soon as your face is visible, look at the "Expression Analysis" panel at the bottom of the screen.
+5.  Try making different faces (smile, raise your eyebrows, frown) and watch how the dashboard updates in real-time to reflect the changes.
+
+## Core Technical Achievement
+
+The primary technical challenge and achievement of this project was the successful integration of a custom computer vision pipeline with a third-party, iframe-based video streaming service (Daily.co).
+
+We engineered a system that:
+1.  Intercepts the raw `MediaStreamTrack` from the live Daily.co video call.
+2.  Pipes this live video data into a hidden `<video>` element on the page.
+3.  Feeds this hidden video element into our `useFaceExpressions` hook, which uses MediaPipe for continuous analysis.
+4.  Smooths and processes the raw data to provide stable, human-readable output.
+5.  Displays the results in a React-based UI, all with minimal latency.
+
+This demonstrates a robust, practical application of real-time computer vision in a business-oriented tool, solving a complex data-flow problem in a modern web application. 
