@@ -1,54 +1,9 @@
 "use client"
 
-import * as React from "react"
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { AuthModal } from "@/components/auth/auth-modal"
-import { useAuth } from "@/contexts/auth-context"
-import { useRouter } from "next/navigation"
 
 export default function LandingPage() {
-  const { user, isLoading } = useAuth()
-  const router = useRouter()
-  const [authModal, setAuthModal] = React.useState<{
-    isOpen: boolean
-    mode: "signin" | "signup"
-  }>({
-    isOpen: false,
-    mode: "signin"
-  })
-
-  // Redirect to dashboard if user is authenticated
-  React.useEffect(() => {
-    if (user && !isLoading) {
-      router.push('/dashboard')
-    }
-  }, [user, isLoading, router])
-
-  const openAuth = (mode: "signin" | "signup") => {
-    setAuthModal({ isOpen: true, mode })
-  }
-
-  const closeAuth = () => {
-    setAuthModal({ isOpen: false, mode: "signin" })
-  }
-
-  const handleAuthSuccess = () => {
-    router.push('/dashboard')
-  }
-
-  // Show loading state while checking auth
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-black text-white flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
-      </div>
-    )
-  }
-
-  // Don't render if user is authenticated (will redirect)
-  if (user) {
-    return null
-  }
 
   return (
     <div className="min-h-screen bg-black text-white">
@@ -60,21 +15,21 @@ export default function LandingPage() {
           </div>
           <span className="text-xl font-semibold">ProductivAI</span>
         </div>
-        
+
         <div className="flex items-center space-x-4">
-          <Button 
-            variant="ghost" 
-            onClick={() => openAuth("signin")}
-            className="text-gray-300 hover:text-white"
-          >
-            Log In
-          </Button>
-          <Button 
-            variant="primary" 
-            onClick={() => openAuth("signup")}
-          >
-            Sign Up
-          </Button>
+          <Link href="/meeting">
+            <Button 
+              variant="ghost"
+              className="text-gray-300 hover:text-white"
+            >
+              Explore Meetings
+            </Button>
+          </Link>
+          <Link href="/live-meeting">
+            <Button variant="primary">
+              Start Live Session
+            </Button>
+          </Link>
         </div>
       </nav>
 
@@ -93,22 +48,24 @@ export default function LandingPage() {
           
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
-            <Button 
-              size="lg" 
-              variant="primary"
-              className="text-lg px-8 py-4"
-              onClick={() => openAuth("signup")}
-            >
-              Try AI Meeting Insights Free
-            </Button>
-            <Button 
-              size="lg" 
-              variant="outline"
-              className="text-lg px-8 py-4"
-              onClick={() => openAuth("signin")}
-            >
-              Log In
-            </Button>
+            <Link href="/meeting">
+              <Button 
+                size="lg" 
+                variant="primary"
+                className="text-lg px-8 py-4"
+              >
+                Try AI Meeting Insights Free
+              </Button>
+            </Link>
+            <Link href="/dashboard">
+              <Button 
+                size="lg" 
+                variant="outline"
+                className="text-lg px-8 py-4"
+              >
+                View Dashboard Demo
+              </Button>
+            </Link>
           </div>
 
           {/* Enhanced Features */}
@@ -120,14 +77,6 @@ export default function LandingPage() {
           </div>
         </div>
       </div>
-
-      {/* Auth Modal */}
-      <AuthModal 
-        isOpen={authModal.isOpen} 
-        onClose={closeAuth} 
-        mode={authModal.mode}
-        onSuccess={handleAuthSuccess}
-      />
     </div>
   )
 }

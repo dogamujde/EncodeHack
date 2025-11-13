@@ -20,7 +20,15 @@ const navigation = [
   { name: "Settings", icon: Settings, href: "/settings" },
 ]
 
-function SidebarContent({ onLogout, userEmail }: { onLogout: () => void; userEmail?: string }) {
+function SidebarContent({
+  onLogout,
+  userEmail,
+  isGuest = false,
+}: {
+  onLogout: () => void;
+  userEmail?: string;
+  isGuest?: boolean;
+}) {
   const router = useRouter()
   const pathname = usePathname()
 
@@ -71,7 +79,7 @@ function SidebarContent({ onLogout, userEmail }: { onLogout: () => void; userEma
           className="w-full justify-start text-gray-300 hover:text-white hover:bg-gray-800"
         >
           <LogOut className="h-4 w-4 mr-2" />
-          Log out
+          {isGuest ? 'Return Home' : 'Log out'}
         </Button>
       </div>
     </div>
@@ -87,24 +95,23 @@ export default function DashboardLayout({
   const router = useRouter()
   const [sidebarOpen, setSidebarOpen] = React.useState(false)
 
-  React.useEffect(() => {
-    if (!isLoading && !user) {
-      router.push('/')
-    }
-  }, [user, isLoading, router])
-
   const handleLogout = async () => {
-    await signOut()
+    if (user) {
+      await signOut()
+    }
     router.push('/')
   }
 
-  if (isLoading || !user) {
+  if (isLoading) {
     return (
       <div className="min-h-screen bg-gray-950 text-white flex items-center justify-center">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
       </div>
     )
   }
+
+  const displayEmail = user?.email ?? 'guest@reflectly.ai'
+  const isGuest = !user
 
   return (
     <div className="min-h-screen bg-gray-950 text-white">
@@ -113,7 +120,7 @@ export default function DashboardLayout({
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="fixed inset-0 bg-black/50" onClick={() => setSidebarOpen(false)} />
           <div className="fixed inset-y-0 left-0 w-64 bg-gray-900 shadow-xl">
-            <SidebarContent onLogout={handleLogout} userEmail={user.email} />
+            <SidebarContent onLogout={handleLogout} userEmail={displayEmail} isGuest={isGuest} />
           </div>
         </div>
       )}
@@ -121,7 +128,7 @@ export default function DashboardLayout({
       {/* Desktop sidebar */}
       <div className="hidden lg:fixed lg:inset-y-0 lg:z-40 lg:w-64 lg:flex lg:flex-col">
         <div className="bg-gray-900 flex-1">
-          <SidebarContent onLogout={handleLogout} userEmail={user.email} />
+          <SidebarContent onLogout={handleLogout} userEmail={displayEmail} isGuest={isGuest} />
         </div>
       </div>
 
